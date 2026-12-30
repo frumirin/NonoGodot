@@ -1,0 +1,32 @@
+class_name NonoGodotSolver
+
+static func find_common(clues, size):
+	return
+	
+static func determine_line(clues, size):
+	var line_prediction = []
+	line_prediction.resize(size)
+	line_prediction.fill(-1)
+	for i in clues.size():
+		var accumulator = 0
+		var starter_cell = 0
+		for j in clues.size():
+			if j != i: 
+				accumulator += clues[j] + 1
+			if j < i:
+				starter_cell += clues[j] + 1
+		var empty_cells = size - accumulator
+		var top_edge = range(starter_cell, starter_cell + clues[i])
+		var bot_edge = range(starter_cell + empty_cells - clues[i], starter_cell + empty_cells)
+		for x in top_edge:
+			if x in bot_edge:
+				line_prediction[x] = 1
+	return line_prediction
+
+
+
+static func line_solver(clues, line = -1):
+	return
+
+static func grid_solver(grid):
+	return
