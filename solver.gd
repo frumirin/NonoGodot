@@ -5,6 +5,7 @@ static func find_common(clues, size):
 	
 static func determine_line(clues, size):
 	var line_prediction = []
+	var total_block_count = 0
 	line_prediction.resize(size)
 	line_prediction.fill(-1)
 	for i in clues.size():
@@ -21,6 +22,10 @@ static func determine_line(clues, size):
 		for x in top_edge:
 			if x in bot_edge:
 				line_prediction[x] = 1
+	for clue in clues:
+		total_block_count += clue
+	if line_prediction.count(1) == total_block_count:
+		line_prediction = line_prediction.map(func(n): return 0 if n == -1 else n)
 	return line_prediction
 
 
