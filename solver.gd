@@ -49,9 +49,9 @@ static func line_solver(clues, size, known = []):
 				line_prediction[x] = 1
 	if line_prediction.count(1) == total_block_count:
 		line_prediction = line_prediction.map(func(n): return 0 if n == -1 else n)
-	
 	return line_prediction
 
 
-static func grid_solver(grid):
+static func grid_solver(rows, columns):
+	
 	return
