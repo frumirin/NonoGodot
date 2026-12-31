@@ -3,6 +3,7 @@ class_name NonoGodotGenerator
 ## This generates a nonogram given its proportions, and generates a random seed if not provided with one.
 ## It returns a dict with the grid data and the seed that was used.
 ## Same seed will produce the same nonogram.
+## Difficulty should be added by adjusting the density of filled cells.
 static func generate_nonogram(width, height, puzzle_seed = -1):
 	if puzzle_seed == -1:
 		puzzle_seed = randi()

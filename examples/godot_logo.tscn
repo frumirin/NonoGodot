@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://216h87klqasv"]
+
+[ext_resource type="Script" uid="uid://bu1x05omrok7y" path="res://addons/NonoGodot/examples/godot_logo.gd" id="1_ae7q6"]
+
+[node name="GodotLogo" type="Node2D" unique_id=1039617609]
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=200170573]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ae7q6")

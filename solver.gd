@@ -52,6 +52,7 @@ static func line_solver(clues, size, known = []):
 	return line_prediction
 
 
+## Applies solver logic over the entire grid.
 static func grid_solver(row_clues, col_clues):
 	var grid = []
 	# step 1
