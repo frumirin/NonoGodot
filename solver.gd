@@ -1,10 +1,10 @@
 class_name NonoGodotSolver
 
 ## Determines the possibility of the state of each cell on a line.
-## It blindly decides based on the clues and space received
-## whether it is sure that a filled cell exists in each spot.
-## Returns its prediction of the line with 1 (filled), 0 (blank) or -1 (unsure)
-## TO BE ADDED: way to use the data it already knows to be true to make better judgments.
+## It decides based on the clues and space received whether it is sure that a filled cell exists in each spot.
+## Returns its prediction of the line with 1 (filled), 0 (blank) or -1 (unsure).
+## With the known parameter it can now be used to take into account verified information
+## with the whole grid information in grid_solver.
 static func line_solver(clues, size, known = []):
 	var total_block_count = 0
 	for clue in clues:
@@ -24,8 +24,26 @@ static func line_solver(clues, size, known = []):
 			if j < i:
 				starter_cell += clues[j] + 1
 		var empty_cells = size - accumulator
-		var top_edge = range(starter_cell, starter_cell + clues[i])
-		var bot_edge = range(starter_cell + empty_cells - clues[i], starter_cell + empty_cells)
+		var valid_starts = []
+		for k in range(starter_cell, starter_cell + empty_cells - clues[i] + 1):
+			var is_valid_start = true
+			for l in range(k, k + clues[i]):
+				if line_prediction[l] == 0:
+					is_valid_start = false
+			if k > 0 and line_prediction[k - 1] == 1:
+				is_valid_start = false
+			if k + clues[i] < size and line_prediction[k + clues[i]] == 1:
+				is_valid_start = false
+			if i == 0 and 1 in line_prediction.slice(0, k):
+				is_valid_start = false
+			if clues.size() - 1 == i and 1 in line_prediction.slice(k + clues[i]):
+				is_valid_start = false
+			if is_valid_start == true:
+				valid_starts.append(k)
+		if valid_starts.is_empty():
+			continue
+		var top_edge = range(valid_starts[0], valid_starts[0] + clues[i])
+		var bot_edge = range(valid_starts[-1], valid_starts[-1] + clues[i])
 		for x in top_edge:
 			if x in bot_edge:
 				line_prediction[x] = 1
