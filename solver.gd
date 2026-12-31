@@ -52,6 +52,27 @@ static func line_solver(clues, size, known = []):
 	return line_prediction
 
 
-static func grid_solver(rows, columns):
-	
-	return
+static func grid_solver(row_clues, col_clues):
+	var grid = []
+	# step 1
+	for row in row_clues:
+		var row_list = []
+		for column in col_clues:
+			row_list.append(-1)
+		grid.append(row_list)
+	var grid_changed = true
+	while grid_changed:
+		var grid_snapshot = grid.duplicate(true)
+		# step 2
+		for i in grid.size():
+			grid[i] = line_solver(row_clues[i], col_clues.size(), grid[i])
+		#step 3
+		for x in grid[0].size():
+			var column = []
+			for row in grid:
+				column.append(row[x])
+			column = line_solver(col_clues[x], row_clues.size(), column)
+			for y in grid.size():
+				grid[y][x] = column[y]
+		grid_changed = grid != grid_snapshot
+	return grid
