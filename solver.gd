@@ -1,9 +1,11 @@
 class_name NonoGodotSolver
 
-static func find_common(clues, size):
-	return
-	
-static func determine_line(clues, size):
+## Determines the possibility of the state of each cell on a line.
+## It blindly decides based on the clues and space received
+## whether it is sure that a filled cell exists in each spot.
+## Returns its prediction of the line with 1 (filled), 0 (blank) or -1 (unsure)
+## TO BE ADDED: way to use the data it already knows to be true to make better judgments.
+static func line_solver(clues, size, known):
 	var line_prediction = []
 	var total_block_count = 0
 	line_prediction.resize(size)
@@ -28,10 +30,6 @@ static func determine_line(clues, size):
 		line_prediction = line_prediction.map(func(n): return 0 if n == -1 else n)
 	return line_prediction
 
-
-
-static func line_solver(clues, line = -1):
-	return
 
 static func grid_solver(grid):
 	return
