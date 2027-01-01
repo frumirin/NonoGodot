@@ -25,6 +25,9 @@ Big boards may take a long time or fail. This is due to the time limit being set
 ### Roadmap
 Better solver algorithm, difficulty settings
 ### Credits
-Credit to Simon Tatham's Portable Puzzle Collection, and his pattern.c code for structure and algorithmic direction. Godot Engine logo by Andrea Calabró, licensed under CC BY 4.0, modified by me to fit pixel art/nonogram format.
+Credit to [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/ucgi/~ian/git?p=sgt-puzzles.git;a=blob;f=pattern.c;h=45b1b0c1582d6faa0a270fe9a15befafeaf7840f;hb=refs/heads/master), used pattern.c code for structure and algorithmic direction. Godot Engine logo by Andrea Calabró, licensed under CC BY 4.0, modified by me to fit pixel art/nonogram format.
+### AI usage disclosure
+![AI usage disclosure by REAL AI scale.](images/2_REAL.png)
+For more info check out: [RealGoodAi REAL rating](https://www.realgoodai.org/real-rating)
 ### License
 MIT, read LICENSE for further information.
